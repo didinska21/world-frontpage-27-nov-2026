@@ -1,7 +1,9 @@
-// Copy the bundled front-page image to the output directory without changing its bytes.
-const { copyFileSync, mkdirSync } = require("node:fs");
-const { join } = require("node:path");
+// Copy the adjacent front-page image to the output directory, preserving every byte.
+import { copyFile, mkdir } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-copyFileSync(join(__dirname, "entry.png"), join(outputDir, "entry.png"));
+const sourceDir = dirname(fileURLToPath(import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+await mkdir(outputDir, { recursive: true });
+await copyFile(join(sourceDir, 'entry.png'), join(outputDir, 'entry.png'));

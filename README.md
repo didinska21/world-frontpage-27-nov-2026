@@ -18,3 +18,12 @@ MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 Repeated runs produce identical output. The bundled file contains JPEG bytes named `entry.png`, which the format rules allow: the first bytes identify the image format.
+
+## Verification
+
+- `entry.png` is a 1024x1024 JPEG, 475,989 bytes.
+- SHA-256: `929c7d6474dfeb9a0354b654385bb26aca0ddc6f06d6d0108eb8ee7bbfaab1d9`.
+- Two runs of `main.ts` with `MAKEFUN_OUTPUT_DIR=out` produce output byte-identical to each other and to the bundled `entry.png`.
+- `node --check main.ts` passes.
+
+The runtime target is Node 22 with built-in TypeScript stripping. These verification checks used the workspace's installed Node 24.22.1.
